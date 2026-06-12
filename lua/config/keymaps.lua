@@ -26,8 +26,8 @@ map("n", "<leader>-", "<cmd>split<CR>",  "Split window horizontally (below)")
 map("n", "<leader>=", "<C-w>=",          "Equalize window sizes")
 
 -- --- Buffer navigation ------------------------------------------------------
--- <S-h>/<S-l> is the LazyVim/Omarchy convention. gt/gT keep their native
--- tab-page meaning (a previous remap to buffers duplicated <S-h>/<S-l>).
+-- <S-h>/<S-l> is the LazyVim/Omarchy convention. gt/gT also cycle buffers,
+-- but follow the bufferline's visual order — see plugins/bufferline.lua.
 map("n", "<S-l>", "<cmd>bnext<CR>", "Next buffer")
 map("n", "<S-h>", "<cmd>bprevious<CR>", "Prev buffer")
 map("n", "<leader>bd", "<cmd>bdelete<CR>", "Delete buffer")

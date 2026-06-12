@@ -38,3 +38,9 @@ map("<leader>bc", "<cmd>BufferLineCloseOthers<CR>",       "[B]uffer: [c]lose oth
 map("<leader>bh", "<cmd>BufferLineCloseLeft<CR>",         "[B]uffer: close [h]-left")
 map("<leader>bl", "<cmd>BufferLineCloseRight<CR>",        "[B]uffer: close [l]-right")
 map("<leader>bP", "<cmd>BufferLinePick<CR>",              "[B]uffer: [P]ick")
+
+-- gt/gT cycle buffers in the order shown in the bufferline (respects pins),
+-- mirroring their native tab-page meaning since this config uses buffers as
+-- "tabs". <S-h>/<S-l> in config/keymaps.lua do the same via :bnext/:bprev.
+map("gt", "<cmd>BufferLineCycleNext<CR>", "Next buffer (right)")
+map("gT", "<cmd>BufferLineCyclePrev<CR>", "Prev buffer (left)")
