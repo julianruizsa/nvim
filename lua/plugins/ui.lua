@@ -17,7 +17,19 @@ require("lualine").setup({
   },
   sections = {
     lualine_a = { "mode" },
-    lualine_b = { "branch", "diff" },
+    -- Branch + diff come from gitsigns' cached buffer vars (b:gitsigns_head /
+    -- b:gitsigns_status_dict) so no git subprocess can ever run inside the
+    -- statusline redraw path.
+    lualine_b = {
+      { "b:gitsigns_head", icon = "" },
+      {
+        "diff",
+        source = function()
+          local g = vim.b.gitsigns_status_dict
+          if g then return { added = g.added, modified = g.changed, removed = g.removed } end
+        end,
+      },
+    },
     lualine_c = { { "filename", path = 1 } },
     lualine_x = {
       { "diagnostics", sources = { "nvim_diagnostic" } },

@@ -76,3 +76,13 @@ map("<leader>fF", function()
   builtin.find_files({ cwd = vim.fn.expand("%:p:h") })
 end, "[F]ind [F]iles in current buffer's dir")
 map("<leader>/",  builtin.current_buffer_fuzzy_find, "Search current buffer")
+
+-- LunarVim search-group muscle memory: <leader>s* mirrors LunarVim's
+-- telescope taxonomy. <leader>sr / <leader>sw / <leader>ss stay with
+-- grug-far (plugins/grug_far.lua) — recent files remains at <leader>fr.
+map("<leader>st", builtin.live_grep,   "[S]earch [t]ext (live grep)")
+map("<leader>sf", builtin.find_files,  "[S]earch [f]iles")
+map("<leader>sh", builtin.help_tags,   "[S]earch [h]elp")
+map("<leader>sk", builtin.keymaps,     "[S]earch [k]eymaps")
+map("<leader>sc", builtin.colorscheme, "[S]earch [c]olorscheme")
+map("<leader>sl", builtin.resume,      "[S]earch: resume [l]ast")

@@ -75,6 +75,7 @@ vim.pack.add({
   -- ------ UI --------------------------------------------------------------
   "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/akinsho/bufferline.nvim",
+  "https://github.com/Bekaboo/dropbar.nvim",       -- breadcrumbs winbar (LunarVim's navic, modernized)
   "https://github.com/folke/todo-comments.nvim",
   "https://github.com/folke/trouble.nvim",
   "https://github.com/brenoprata10/nvim-highlight-colors",
@@ -115,6 +116,7 @@ safe_require("git")
 safe_require("editor")
 safe_require("ui")
 safe_require("bufferline")
+safe_require("dropbar")
 safe_require("highlight_colors")
 safe_require("grug_far")
 safe_require("misc")

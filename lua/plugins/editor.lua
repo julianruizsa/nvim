@@ -20,7 +20,10 @@ require("nvim-surround").setup()
 
 require("ibl").setup({
   indent = { char = "▏" },
-  scope  = { show_start = false, show_end = false },
+  -- scope runs treesitter queries on every redraw — the expensive half of ibl.
+  -- The plain indent guides are cheap; scope was already visually muted here
+  -- (start/end markers were hidden), so dropping it costs almost nothing.
+  scope  = { enabled = false },
 })
 
 require("which-key").setup({
@@ -45,7 +48,7 @@ require("which-key").add({
   { "<leader>f", group = "Find (telescope)",             icon = "" },
   { "<leader>g", group = "Git (hunks/blame/lazygit)",    icon = "" },
   { "<leader>l", group = "LSP (actions/format/Mason)",   icon = "" },
-  { "<leader>s", group = "Search/Replace (grug-far)",    icon = "" },
+  { "<leader>s", group = "Search (telescope/grug-far)",  icon = "" },
   { "<leader>t", desc = "Terminal (vertical)",           icon = "" },
   { "<leader>x", group = "Trouble / Diagnostics",        icon = "" },
 

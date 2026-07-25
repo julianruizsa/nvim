@@ -46,6 +46,8 @@ o.redrawtime     = 1500       -- abandon slow syntax/regex highlight sooner (def
 o.synmaxcol      = 240        -- skip syntax highlighting past this column on long lines
 o.confirm        = true       -- prompt to save instead of erroring on :q / :bdelete
 o.jumpoptions    = "stack,view" -- browser-style jumplist + restore view on jump
+o.whichwrap      = vim.o.whichwrap .. ",<,>,[,],h,l" -- h/l + arrows wrap across line ends (LunarVim signature)
+o.shortmess      = vim.o.shortmess .. "I"            -- skip the :intro splash screen
 -- Second-stage diff alignment: re-aligns lines inside a changed block so
 -- intra-line edits diff cleanly (gitsigns previews + :diffthis both benefit).
 o.diffopt        = vim.o.diffopt .. ",linematch:60"

@@ -197,5 +197,32 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     map("[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, "Prev diagnostic")
     map("]d", function() vim.diagnostic.jump({ count =  1, float = true }) end, "Next diagnostic")
+
+    -- Reference highlighting (LunarVim shipped vim-illuminate for this; the
+    -- native LSP request covers it with zero plugins). After `updatetime` ms
+    -- idle, other occurrences of the symbol under the cursor light up via the
+    -- LspReference{Text,Read,Write} groups — styled by catppuccin's
+    -- native_lsp integration. Cleared again on any cursor movement.
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client:supports_method("textDocument/documentHighlight") then
+      local hl_group = vim.api.nvim_create_augroup("dream_lsp_highlight", { clear = false })
+      vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+        group    = hl_group,
+        buffer   = args.buf,
+        callback = vim.lsp.buf.document_highlight,
+      })
+      vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+        group    = hl_group,
+        buffer   = args.buf,
+        callback = vim.lsp.buf.clear_references,
+      })
+      vim.api.nvim_create_autocmd("LspDetach", {
+        group    = vim.api.nvim_create_augroup("dream_lsp_highlight_detach", { clear = true }),
+        callback = function(ev)
+          vim.lsp.buf.clear_references()
+          vim.api.nvim_clear_autocmds({ group = "dream_lsp_highlight", buffer = ev.buf })
+        end,
+      })
+    end
   end,
 })

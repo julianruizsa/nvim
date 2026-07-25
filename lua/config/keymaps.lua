@@ -11,6 +11,7 @@ end
 
 -- --- Search highlight quick-clear -------------------------------------------
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", "Clear search highlight")
+map("n", "<leader>h", "<cmd>nohlsearch<CR>", "No highlight") -- LunarVim muscle memory
 
 -- --- Window resize ----------------------------------------------------------
 map("n", "<C-Up>", "<cmd>resize -2<CR>", "Resize window up")
@@ -46,6 +47,16 @@ map("v", ">", ">gv", "Indent, keep selection")
 -- --- Move selection up/down -------------------------------------------------
 map("x", "J", ":move '>+1<CR>gv=gv", "Move selection down")
 map("x", "K", ":move '<-2<CR>gv=gv", "Move selection up")
+
+-- --- Move line/selection with Alt (LunarVim's <A-j>/<A-k>) ------------------
+-- Ghostty sends Alt for the LEFT Option key only (macos-option-as-alt=left in
+-- the ghostty config); right Option still composes special characters.
+map("n", "<A-j>", "<cmd>move .+1<CR>==", "Move line down")
+map("n", "<A-k>", "<cmd>move .-2<CR>==", "Move line up")
+map("i", "<A-j>", "<Esc><cmd>move .+1<CR>==gi", "Move line down")
+map("i", "<A-k>", "<Esc><cmd>move .-2<CR>==gi", "Move line up")
+map("x", "<A-j>", ":move '>+1<CR>gv=gv", "Move selection down")
+map("x", "<A-k>", ":move '<-2<CR>gv=gv", "Move selection up")
 
 -- --- Yank / paste niceties --------------------------------------------------
 -- Replace selection with default register WITHOUT polluting the register.

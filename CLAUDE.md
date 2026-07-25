@@ -29,6 +29,7 @@ lua/plugins/
   editor.lua              autopairs, surround, ibl, which-key (commenting is builtin gc)
   ui.lua                  lualine, todo-comments, trouble
   bufferline.lua          bufferline.nvim (top-of-screen buffer tabs)
+  dropbar.lua             dropbar.nvim (breadcrumbs winbar: file > class > method)
   highlight_colors.lua    nvim-highlight-colors (color literals as swatches)
   grug_far.lua            grug-far (interactive find/replace UI)
   misc.lua                undotree, vim-tmux-navigator, conform (format-on-save)

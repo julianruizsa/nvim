@@ -39,6 +39,7 @@ require("catppuccin").setup({
 	-- Safe-as-`true`: mason, treesitter, which_key.
 	integrations = {
 		blink_cmp = { enabled = true },
+		dropbar = { enabled = true, color_mode = true },
 		gitsigns = { enabled = true },
 		indent_blankline = { enabled = true, scope_color = "lavender" },
 		lualine = { enabled = true },
