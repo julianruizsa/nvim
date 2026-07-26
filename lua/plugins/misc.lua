@@ -33,9 +33,10 @@ conform.setup({
     if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then return end
     -- Skip on bigfiles — formatters on multi-MB buffers stall the save.
     if vim.b[bufnr].bigfile then return end
-    -- 200ms cap (was 500): if a formatter is cold or slow you find out fast,
-    -- and conform falls through to LSP/none rather than blocking the save.
-    return { timeout_ms = 200, lsp_format = "fallback" }
+    -- 2s cap: prettierd's first format per project cold-starts a daemon and
+    -- loads local prettier + plugins (svelte/tailwind), which blows past a
+    -- tight cap. Warm formats take ~10-30ms, so this rarely engages.
+    return { timeout_ms = 2000, lsp_format = "fallback" }
   end,
 })
 
